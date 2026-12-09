@@ -1,7 +1,7 @@
 /* Service Worker: macht das Cockpit offline nutzbar. Bei Änderungen an Dateien VERSION erhöhen. */
-const VERSION = 'v5';
+const VERSION = 'v7';
 const CACHE = 'lougenuss-cockpit-' + VERSION;
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'zoomsperre.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'style.css', 'cloud.js', 'app.js', 'kopf.svg', 'zoomsperre.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

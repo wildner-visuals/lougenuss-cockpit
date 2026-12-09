@@ -33,7 +33,8 @@ function laden() {
 let S = laden();
 function speichern() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
-  catch (e) { toast('Speicher voll. Bitte Fotos aus der Galerie entfernen.'); }
+  catch (e) { toast('Speicher voll. Bitte Fotos aus der Galerie entfernen.'); return; }
+  if (window.Cloud) Cloud.queuePush();
 }
 
 const E = () => S.einstellungen;
@@ -92,7 +93,7 @@ const optProjekte = (leerLabel = '– keines –') => [['', leerLabel], ...S.pro
 const chip = (txt, klasse = '') => `<span class="chip ${klasse}">${esc(txt)}</span>`;
 
 /* ---------- Navigation ---------- */
-let tab = 'start', view = null, stapel = [], dokFilter = 'alle';
+let tab = 'start', view = null, stapel = [], dokFilter = 'alle', rsuche = '';
 const gehe = v => { if (view) stapel.push(view); view = v; window.scrollTo(0, 0); render(); };
 const zurueck = () => { view = stapel.pop() || null; window.scrollTo(0, 0); render(); };
 const gotoTab = t => { tab = t; view = null; stapel = []; window.scrollTo(0, 0); render(); };
@@ -434,19 +435,33 @@ function planerSeite() {
 
 /* ---------- Mehr & Unterseiten ---------- */
 function mehrSeite() {
-  const seiten = [['rezepte', 'Rezepte', 'Torten-Rezepte und Grundteige'], ['lager', 'Material', 'Bestand und Mindestmengen'],
-    ['anfragen', 'Anfragen', 'Neue Wünsche von Kunden'], ['galerie', 'Galerie', 'Fotos der fertigen Arbeiten'],
-    ['stunden', 'Stunden', 'Alle Arbeitszeiten'], ['auswertung', 'Auswertung', 'Umsatz, Kosten und Export für die Steuer'],
-    ['einstellungen', 'Einstellungen', 'Firmendaten, Stundensatz, Aufschlag']];
-  return `<ul class="liste">${seiten.map(([n, t, s]) => `<li><button data-act="seite" data-n="${n}"><span class="rtitel">${t}</span><span class="rsub">${s}</span></button></li>`).join('')}</ul>
-    <div class="card"><h3>Sicherung</h3><p class="hinweis">Alle Daten liegen auf diesem Gerät. Sichere sie regelmäßig als Datei.</p>
-      <div class="knopfreihe"><button class="ghost" data-act="export">Exportieren</button><button class="ghost" data-act="import-json">Importieren</button></div>
-      <button class="ghost gefahr" data-act="alles-loeschen">Alle Daten löschen</button></div>
+  const user = (window.Cloud && Cloud.user()) || '';
+  const konto = user ? 'Angemeldet als ' + esc(user.split('@')[0].replace(/^./, c => c.toUpperCase())) + ' · Sync in der Cloud' : 'Nur auf diesem Gerät gespeichert';
+  const gruppe = (titel, items) => `<h3 class="gruppe">${titel}</h3><ul class="liste">${items.map(([n, t, s, ic]) =>
+    `<li><button data-act="seite" data-n="${n}"><span class="ic" aria-hidden="true">${ic}</span><span class="txt"><span class="rtitel">${t}</span><span class="rsub">${s}</span></span></button></li>`).join('')}</ul>`;
+  return `
+    <section class="card konto"><div><h3>Konto</h3><p class="hinweis">${konto}</p></div>
+      ${user ? '<button class="ghost klein" data-act="abmelden">Abmelden</button>' : ''}</section>
+    ${gruppe('Verwaltung', [['rezepte', 'Rezepte', 'Torten-Rezepte und Grundteige', '📖'], ['lager', 'Material', 'Bestand und Mindestmengen', '📦'],
+      ['anfragen', 'Anfragen', 'Neue Wünsche von Kunden', '✉️'], ['galerie', 'Galerie', 'Fotos der fertigen Arbeiten', '🖼️']])}
+    ${gruppe('Auswertung', [['stunden', 'Stunden', 'Alle Arbeitszeiten', '⏱️'], ['auswertung', 'Auswertung', 'Umsatz, Kosten und CSV-Export', '📊']])}
+    ${gruppe('Einrichtung', [['einstellungen', 'Einstellungen', 'Firmendaten, Stundensatz, Aufschlag', '⚙️']])}
+    <section class="card"><h3>Sichern</h3><p class="hinweis">Zusätzlich zur Cloud kannst du eine Datei als Sicherung speichern.</p>
+      <div class="knopfreihe"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="import-json">Backup laden</button></div>
+      <button class="ghost gefahr" data-act="alles-loeschen">Alle Daten löschen</button></section>
     <input type="file" id="json-datei" accept="application/json,.json" hidden>`;
 }
+
+function rezeptListe() {
+  const q = rsuche.trim().toLowerCase();
+  const l = S.rezepte.filter(r => !q || r.name.toLowerCase().includes(q) || (r.zutaten || '').toLowerCase().includes(q))
+    .sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  if (!l.length) return `<p class="hinweis">${S.rezepte.length ? 'Nichts gefunden.' : 'Noch keine Rezepte. Tippe unten auf „+ Rezept“.'}</p>`;
+  return `<ul class="liste">${l.map(r => `<li><button data-act="rezept" data-id="${r.id}"><span class="rtitel">${esc(r.name)}</span><span class="rsub">${esc(r.zeit || 'ohne Zeitangabe')}</span></button></li>`).join('')}</ul>`;
+}
 function rezepteSeite() {
-  return `<ul class="liste">${S.rezepte.sort((a, b) => a.name.localeCompare(b.name, 'de')).map(r => `<li><button data-act="rezept" data-id="${r.id}"><span class="rtitel">${esc(r.name)}</span><span class="rsub">${esc(r.zeit || '')}</span></button></li>`).join('') || ''}</ul>
-    ${S.rezepte.length ? '' : '<p class="hinweis">Noch keine Rezepte.</p>'}
+  return `<input class="suche" type="search" placeholder="Rezept oder Zutat suchen" value="${esc(rsuche)}" data-input="rsuche">
+    <div id="rlist">${rezeptListe()}</div>
     <button class="primary" data-act="form" data-n="rezeptForm">+ Rezept</button>`;
 }
 function rezeptAnsicht(v) {
@@ -685,6 +700,7 @@ document.addEventListener('click', e => {
       S.stunden.filter(s => jahrVon(s.datum) === jahr).forEach(s => zeilen.push([s.datum, fmtN(s.stunden), P(s.projektId) ? P(s.projektId).name : '', s.text || '']));
       return csv('stunden-' + jahr, zeilen);
     }
+    case 'abmelden': if (window.Cloud) Cloud.logout(); return;
     case 'alles-loeschen': {
       if (!confirm('Wirklich ALLE Daten auf diesem Gerät löschen? Vorher lieber exportieren.')) return;
       if (!confirm('Bist du sicher? Das lässt sich nicht rückgängig machen.')) return;
@@ -713,6 +729,13 @@ function render2(jahr) {
   document.getElementById('subtitle').textContent = r.sub || '';
   document.getElementById('view').innerHTML = r.html;
 }
+
+document.addEventListener('input', e => {
+  if (e.target.dataset && e.target.dataset.input === 'rsuche') {
+    rsuche = e.target.value;
+    document.getElementById('rlist').innerHTML = rezeptListe();
+  }
+});
 
 document.addEventListener('submit', e => {
   if (e.target.id !== 'eingabe') return;

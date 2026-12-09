@@ -18,7 +18,7 @@
 <body>
 <div id="app">
   <header class="top noprint">
-    <div class="brand"><span class="brand-dot" aria-hidden="true"></span><h1 id="title"></h1></div>
+    <div class="brand"><img class="logo" src="icons/apple-touch-icon.png" alt="" width="40" height="40"><h1 id="title"></h1></div>
     <p id="subtitle"></p>
   </header>
   <main id="view" tabindex="-1"></main>
@@ -31,7 +31,7 @@
   </nav>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="cloud.js" data-app="lougenuss" data-key="lougenuss-cockpit-v1" data-then="app.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
