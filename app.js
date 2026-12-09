@@ -16,7 +16,7 @@ const addTage = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d
 /* ---------- Daten ---------- */
 function leer() {
   return {
-    einstellungen: { firma: 'Lugenuss', inhaber: '', adresse: '', kontakt: '', steuernummer: '', stundensatz: 35, aufschlag: 30, zahlungsziel: 14, mahnfrist: 7, kleinunternehmer: true, zahlungshinweis: '' },
+    einstellungen: { firma: 'Lougenuss', inhaber: '', adresse: '', kontakt: '', steuernummer: '', stundensatz: 35, aufschlag: 30, zahlungsziel: 14, mahnfrist: 7, kleinunternehmer: true, zahlungshinweis: '' },
     projekte: [], dokumente: [], stunden: [], rezepte: [], planer: [], lager: [], anfragen: [], galerie: []
   };
 }

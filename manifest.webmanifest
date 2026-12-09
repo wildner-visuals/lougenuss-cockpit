@@ -1,7 +1,7 @@
 {
-  "name": "Lugenuss Cockpit",
-  "short_name": "Lugenuss",
-  "description": "Cockpit für Lugenuss: Angebote, Rechnungen, Kalkulation, Stunden, Planer und Galerie.",
+  "name": "Lougenuss Cockpit",
+  "short_name": "Lougenuss",
+  "description": "Cockpit für Lougenuss: Angebote, Rechnungen, Kalkulation, Stunden, Planer und Galerie.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

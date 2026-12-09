@@ -1,4 +1,4 @@
-# Projektregeln: Lugenuss-Cockpit
+# Projektregeln: Lougenuss-Cockpit
 
 - Nur in diesem Ordner (`Apps/Lougenuss-Cockpit`) arbeiten. Nach jedem Schritt `STATUS.md` aktualisieren.
 - Repo `wildner-visuals/lougenuss-cockpit` ist öffentlich (GitHub Pages). Änderungen direkt pushen (Julius, 09.12.2026).

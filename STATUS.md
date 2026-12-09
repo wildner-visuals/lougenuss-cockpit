@@ -1,4 +1,4 @@
-# Status: Lugenuss-Cockpit
+# Status: Lougenuss-Cockpit
 
 Stand: 09.12.2026 (Version 1 mit drei Design-Runden, Service Worker v4)
 
