@@ -146,14 +146,14 @@ function posRow(p = {}) {
     <input data-f="preis" inputmode="decimal" placeholder="€ je Einh." value="${esc(p.preis == null ? '' : p.preis)}" aria-label="Preis je Einheit">
     <button type="button" class="x" data-act="posweg" aria-label="Position entfernen">×</button></div>`;
 }
-function posBlock(liste) {
-  return `<p class="label">Positionen</p><div id="pos-liste">${(liste || []).map(posRow).join('')}</div>
+function posBlock(liste, titel = 'Positionen') {
+  return `<p class="label">${titel}</p><div id="pos-liste">${(liste || []).map(posRow).join('')}</div>
     <button type="button" class="ghost" data-act="poszu">+ Position</button>`;
 }
 function formHtml(o) {
   const hidden = Object.entries(o.hidden || {}).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join('');
   const felder = o.felder.map(f => feld(f, o.werte[f.k])).join('');
-  const pos = o.pos ? posBlock(o.pos) : '';
+  const pos = o.pos ? posBlock(o.pos, o.posTitel) : '';
   const extra = o.extra || '';
   return `<form id="eingabe" data-kind="${o.kind}" data-id="${o.id || ''}" novalidate>${hidden}${felder}${pos}${extra}
     <div class="knopfreihe"><button class="primary" type="submit">Speichern</button>
@@ -170,7 +170,7 @@ function formAnsicht(v) {
     const p = v.id ? P(v.id) : null;
     const w = p || { status: 'Planung', aufschlag: null, positionen: [], termin: '' };
     return { titel: p ? 'Projekt bearbeiten' : 'Neues Projekt', html: kopf('') + formHtml({
-      kind: 'projekte', id: v.id, werte: w, pos: w.positionen || [],
+      kind: 'projekte', id: v.id, werte: w, posTitel: 'Zutaten & Material (Preis je Einheit)', pos: (w.positionen && w.positionen.length) ? w.positionen : [{}],
       felder: [
         { k: 'name', l: 'Projektname (z. B. Hochzeitstorte Müller)', req: true },
         { k: 'kunde', l: 'Kunde' }, { k: 'kundeKontakt', l: 'Kontakt (Mail/Telefon)' },

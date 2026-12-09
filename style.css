@@ -180,3 +180,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .schnell .primary { flex: 1 1 100%; }
 .schnell .ghost { flex: 1 1 calc(50% - 4px); }
 @media (min-width: 560px) { .k-zahl { font-size: 30px; } .schnell .ghost { flex: 1 1 auto; } }
+
+/* ---------- Design-Runde 3 ---------- */
+#app { background: radial-gradient(900px 500px at 100% -10%, rgba(232, 201, 190, .35), transparent 60%); }
+.top h1 { font-weight: 600; }
+.card h3 + .hinweis, .card h3 + p { margin-top: 2px; }
+form .card, .card form { border: 0; }
+form input:not([type=checkbox]), form textarea, form select { background: #FFFFFF; padding-top: 13px; padding-bottom: 13px; }
+.knopfreihe .primary { margin-top: 0; }
+.liste button > .chip { top: 14px; }
+.plan { box-shadow: 0 1px 0 rgba(90, 60, 40, .03); }
+.plan.fertig .plan-txt small { text-decoration: line-through; }
+.bkopf h3::before, .card h3::before { }
