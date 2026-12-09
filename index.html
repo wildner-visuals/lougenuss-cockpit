@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Lugenuss</title>
+<meta name="description" content="Cockpit für Lugenuss: Angebote, Rechnungen, Kalkulation, Stunden, Planer und Galerie.">
+<meta name="theme-color" content="#FBF6EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lugenuss">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="zoomsperre.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="top noprint">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span><h1 id="title"></h1></div>
+    <p id="subtitle"></p>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <nav class="tabbar noprint" aria-label="Hauptnavigation">
+    <button data-tab="start"><span class="ti" aria-hidden="true">◎</span><span>Übersicht</span></button>
+    <button data-tab="projekte"><span class="ti" aria-hidden="true">🎂</span><span>Projekte</span></button>
+    <button data-tab="dokumente"><span class="ti" aria-hidden="true">🧾</span><span>Rechnungen</span></button>
+    <button data-tab="planer"><span class="ti" aria-hidden="true">🗓</span><span>Planer</span></button>
+    <button data-tab="mehr"><span class="ti" aria-hidden="true">☰</span><span>Mehr</span></button>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
