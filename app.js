@@ -116,8 +116,12 @@ function tabAnsicht() {
 function ansicht(v) {
   const map = {
     projekt: projektAnsicht, dok: dokAnsicht, rezept: rezeptAnsicht, anfrage: anfrageAnsicht,
-    rezepte: rezepteSeite, lager: lagerSeite, anfragen: anfragenSeite, galerie: galerieSeite,
-    stunden: stundenSeite, auswertung: auswertungSeite, einstellungen: einstellungenSeite,
+    rezepte: () => ({ titel: 'Rezepte', html: rezepteSeite() }),
+    lager: () => ({ titel: 'Material', sub: 'Bestand und Mindestmengen', html: lagerSeite() }),
+    anfragen: () => ({ titel: 'Anfragen', html: anfragenSeite() }),
+    galerie: () => ({ titel: 'Galerie', html: galerieSeite() }),
+    stunden: () => ({ titel: 'Stunden', html: stundenSeite() }),
+    auswertung: auswertungSeite, einstellungen: einstellungenSeite,
     dokumente: v => ({ titel: 'Angebote & Rechnungen', html: dokSeite() })
   };
   const f = map[v.n];
