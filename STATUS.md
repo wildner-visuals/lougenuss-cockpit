@@ -1,6 +1,6 @@
 # Status: Lougenuss-Cockpit
 
-Stand: 09.12.2026 (Version 1 mit drei Design-Runden, Service Worker v4)
+Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Service Worker v9)
 
 ## Version 1 (live, lokal im Browser)
 - Übersicht mit offenen Zahlungen, Terminen, Anfragen und Material-Warnungen
@@ -22,3 +22,8 @@ Stand: 09.12.2026 (Version 1 mit drei Design-Runden, Service Worker v4)
 - Runde 2: Abstände, Fokus-Stil, Planer-Zeilen, Kacheln
 - Runde 3: Hintergrund, Formular-Feinschliff, Startzeile für neue Projekte
 - Hinweis: Schriften Jost und Cormorant sind nur als Namen hinterlegt (keine Dateien geladen, keine CDN). Es greift die Systemschrift.
+
+## Optik-Durchgang 10.12.2026
+- Sanfte Seitenwechsel (gestaffelt), Erfolgsanimation beim Abhaken im Planer, Tipp-Flächen ab 44 px
+- Anmeldefenster im warmen App-Design (per style.css, cloud.js unverändert)
+- Support-Fenster (`hilfe.js` aus `_gemeinsam`) und Neuigkeiten-Fenster (`news.js`, NEWS_ID 2026-12-10-optik)

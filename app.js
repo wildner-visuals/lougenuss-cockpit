@@ -98,12 +98,18 @@ const gehe = v => { if (view) stapel.push(view); view = v; window.scrollTo(0, 0)
 const zurueck = () => { view = stapel.pop() || null; window.scrollTo(0, 0); render(); };
 const gotoTab = t => { tab = t; view = null; stapel = []; window.scrollTo(0, 0); render(); };
 
-function render() {
+function render(still) {
   document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const r = view ? ansicht(view) : tabAnsicht();
   document.getElementById('title').textContent = r.titel;
   document.getElementById('subtitle').textContent = r.sub || '';
-  document.getElementById('view').innerHTML = r.html;
+  const v = document.getElementById('view');
+  v.innerHTML = r.html;
+  /* Sanfter Seitenwechsel: Blöcke kommen gestaffelt (nicht bei kleinen Umschaltungen) */
+  if (!still) {
+    [...v.children].forEach((k, i) => k.style.setProperty('--i', Math.min(i, 8)));
+    v.classList.remove('rein'); void v.offsetWidth; v.classList.add('rein');
+  }
 }
 function tabAnsicht() {
   switch (tab) {
@@ -678,7 +684,7 @@ document.addEventListener('click', e => {
     case 'dok-loeschen': { const d = D(id); if (!d || !confirm(`${d.nr} wirklich löschen?`)) return; S.dokumente = S.dokumente.filter(x => x.id !== id); speichern(); view = null; stapel = []; return render(); }
     case 'projekt-loeschen': { const p = P(id); if (!p || !confirm(`Projekt „${p.name}“ löschen? Stunden und Planer-Einträge bleiben, verlieren aber die Zuordnung.`)) return; S.projekte = S.projekte.filter(x => x.id !== id); S.planer.forEach(x => { if (x.projektId === id) x.projektId = null; }); S.stunden.forEach(x => { if (x.projektId === id) x.projektId = null; }); speichern(); view = null; stapel = []; return render(); }
     case 'stunde-loeschen': { if (!confirm('Eintrag löschen?')) return; S.stunden = S.stunden.filter(x => x.id !== id); speichern(); return render(); }
-    case 'plan-toggle': { const x = finde(S.planer, id); if (x) { x.erledigt = !x.erledigt; speichern(); render(); } return; }
+    case 'plan-toggle': { const x = finde(S.planer, id); if (x) { x.erledigt = !x.erledigt; speichern(); render(true); if (x.erledigt) { const b = document.querySelector(`[data-act="plan-toggle"][data-id="${id}"]`); if (b) b.classList.add('pop'); toast('Erledigt ✓'); } } return; }
     case 'plan-loeschen': { if (!confirm('Eintrag löschen?')) return; S.planer = S.planer.filter(x => x.id !== id); speichern(); return render(); }
     case 'lager-add': { const l = L(id); if (!l) return; l.bestand = Math.max(0, zahl(l.bestand) + zahl(t.dataset.d)); speichern(); return render(); }
     case 'rezept-loeschen': { if (!confirm('Rezept wirklich löschen?')) return; S.rezepte = S.rezepte.filter(x => x.id !== id); speichern(); view = null; stapel = []; return render(); }
