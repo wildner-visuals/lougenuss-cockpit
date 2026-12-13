@@ -686,7 +686,7 @@ document.addEventListener('click', e => {
     case 'stunde-loeschen': { if (!confirm('Eintrag löschen?')) return; S.stunden = S.stunden.filter(x => x.id !== id); speichern(); return render(); }
     case 'plan-toggle': { const x = finde(S.planer, id); if (x) { x.erledigt = !x.erledigt; speichern(); render(true); if (x.erledigt) { const b = document.querySelector(`[data-act="plan-toggle"][data-id="${id}"]`); if (b) b.classList.add('pop'); toast('Erledigt ✓'); } } return; }
     case 'plan-loeschen': { if (!confirm('Eintrag löschen?')) return; S.planer = S.planer.filter(x => x.id !== id); speichern(); return render(); }
-    case 'lager-add': { const l = L(id); if (!l) return; l.bestand = Math.max(0, zahl(l.bestand) + zahl(t.dataset.d)); speichern(); return render(); }
+    case 'lager-add': { const l = L(id); if (!l) return; l.bestand = Math.max(0, zahl(l.bestand) + zahl(t.dataset.d)); speichern(); return render(true); }
     case 'rezept-loeschen': { if (!confirm('Rezept wirklich löschen?')) return; S.rezepte = S.rezepte.filter(x => x.id !== id); speichern(); view = null; stapel = []; return render(); }
     case 'anfrage-projekt': { const aa = A(id); if (!aa) return; const p = anfrageZuProjekt(aa); toast('Projekt angelegt.'); return gehe({ n: 'projekt', id: p.id }); }
     case 'anfrage-status': { const aa = A(id); if (!aa) return; aa.status = t.dataset.s; speichern(); toast('Status geändert.'); return render(); }
