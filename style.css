@@ -1,5 +1,5 @@
 :root {
-  --bg: #FBF6EE; --card: #FFFDF9; --text: #3B2A20; --muted: #8C7A6B; --line: #EADBC6;
+  --bg: #FBF6EE; --card: #FFFDF9; --text: #3B2A20; --muted: #75655A; --line: #EADBC6;
   --accent: #D9714F; --accent-dark: #B85A3C; --soft: #F6E7DA; --sage: #A3A989; --rose: #E8C9BE;
   --ok: #5E7D4A; --warn: #C2452D; --radius: 18px;
   --safe-b: env(safe-area-inset-bottom, 0px);
