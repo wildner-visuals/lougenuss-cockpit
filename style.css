@@ -262,3 +262,40 @@ body #cl button:active { transform: scale(.98); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Optik 17. Dezember 2026: ruhigere Schrift, Linien-Symbole, bessere Kontraste ---------- */
+:root { color-scheme: light; --serif: "Iowan Old Style", "Palatino", Georgia, serif; --sans: -apple-system, system-ui, sans-serif; --accent-dark: #9C472B; --warn: #A93820; --ok: #4A6638; --muted: #6E5E53; }
+.top h1 { font-size: 30px; letter-spacing: -.01em; text-wrap: balance; }
+.primary { background: #B5563A; box-shadow: 0 4px 14px rgba(181, 86, 58, .22); }
+.primary:active { background: #9C472B; }
+body #cl button { background: #B5563A !important; }
+.fchip.on { background: #B5563A; border-color: #B5563A; }
+.kacheln .kachel:first-child { background: linear-gradient(150deg, #C2603F, #9C472B); }
+.kacheln .kachel:first-child .k-label { color: #fff; }
+.card h3::before { display: none; }
+.label { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.gruppe { text-transform: none; letter-spacing: 0; font: 600 18px/1.3 var(--serif); color: var(--text); margin: 22px 4px 6px; }
+.tabbar .ti { width: 25px; height: 25px; }
+.liste .ic { color: var(--accent-dark); } .liste .ic svg { width: 23px; height: 23px; }
+.k-zahl, .zeile-l span:last-child { font-variant-numeric: tabular-nums; }
+button.plan-txt { border: 0; background: none; text-align: left; padding: 4px 0; min-height: 44px; justify-content: center; gap: 2px; }
+.haken { width: 44px; height: 44px; flex-basis: 44px; }
+.plan.liefer { border-color: #E2B7A4; background: #FFF6F0; } .pkt { width: 14px; height: 14px; margin: 0 15px; border-radius: 50%; background: #B5563A; flex: none; }
+.kalknopf { width: 100%; margin: 0 0 4px; }
+.alt { margin-top: 18px; } .alt summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-weight: 600; cursor: pointer; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 12px; border-radius: 14px; background: var(--soft); }
+.seg button { min-height: 44px; border: 0; border-radius: 11px; background: none; font-weight: 600; color: var(--accent-dark); }
+.seg button.on { background: #fff; color: var(--text); box-shadow: 0 1px 4px rgba(90, 60, 40, .16); }
+.formen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0; } .formen .fchip { padding: 8px 2px; min-height: 48px; font-size: 16px; font-weight: 600; text-align: center; }
+.masse { display: flex; align-items: end; gap: 10px; } .masse label { flex: 1; color: var(--muted); font-size: 14px; } .masse span { padding-bottom: 14px; font-size: 20px; }
+.masse input { display: block; width: 100%; margin-top: 4px; min-height: 48px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 600 20px/1 var(--serif); }
+.faktor { margin: 14px 0 6px; padding: 14px 16px; border-radius: 14px; background: var(--soft); } .faktor b { display: block; font: 600 24px/1.2 var(--serif); } .faktor span { font-size: 14px; color: #5E4E43; }
+.zliste { list-style: none; margin: 0; padding: 0; }
+.zliste li { display: grid; grid-template-columns: minmax(78px, auto) 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline; } .zliste li:last-child { border: 0; }
+.zliste b { text-align: right; color: var(--accent-dark); font-variant-numeric: tabular-nums; } .zliste li.zkopf { display: block; font-weight: 600; padding-top: 14px; }
+.suche { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.knopfreihe .primary { min-height: 50px; }
+@media (max-width: 520px) { .posrow { grid-template-columns: 1fr 1fr 1fr 44px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); } .posrow input:first-child { grid-column: 1 / 4; } .posrow .x { grid-column: 4; grid-row: 1; } .posrow input:nth-child(4) { grid-column: 3 / 5; } }
+#subtitle { margin: 2px 0 0 52px; } #subtitle:empty { display: none; }
+.groesse .ghost { margin: 12px 0; } .formen + .hinweis { margin-top: 10px; }
+.liste-btn { padding: 8px 0; min-height: 48px; font-weight: 600; color: var(--accent-dark); }

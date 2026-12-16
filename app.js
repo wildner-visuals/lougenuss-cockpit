@@ -5,13 +5,32 @@
 const KEY = 'lougenuss-cockpit-v1';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const heute = () => new Date().toISOString().slice(0, 10);
+const isoTag = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const heute = () => isoTag(new Date());   // Ortszeit, sonst gilt nach Mitternacht noch der Vortag
 const jahrVon = s => (s || '').slice(0, 4);
 const eur = n => (Number(n) || 0).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const fmtN = n => (Number(n) || 0).toLocaleString('de-DE', { maximumFractionDigits: 2 });
-const zahl = v => parseFloat(String(v == null ? '' : v).replace(',', '.')) || 0;
+/* Liest „1.250,50“, „1250,5“, „12.5“ und „1.250“ */
+const zahl = v => {
+  if (typeof v === 'number') return v || 0;
+  let s = String(v == null ? '' : v).replace(/[^\d,.-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  return parseFloat(s) || 0;
+};
+const zahlFeld = v => typeof v === 'number' ? String(v).replace('.', ',') : v == null ? '' : v;
+/* Linien-Symbole statt Emojis, damit alles aus einem Guss ist */
+const SYM = {
+  rezepte: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+  lager: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+  anfragen: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/>',
+  galerie: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 2.5L16 12l4.5 4"/>',
+  stunden: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  auswertung: '<path d="M5 20V11M12 20V5M19 20v-6"/>',
+  einstellungen: '<path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.5" cy="8" r="2.3"/><circle cx="8.5" cy="16" r="2.3"/>'
+};
+const sym = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SYM[n]}</svg>`;
 const datumDE = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-const addTage = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const addTage = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoTag(d); };
 
 /* ---------- Daten ---------- */
 function leer() {
@@ -146,15 +165,15 @@ function feld(f, v) {
     const opts = f.o.map(([val, lab]) => `<option value="${esc(val)}"${String(val) === String(v == null ? '' : v) ? ' selected' : ''}>${esc(lab)}</option>`).join('');
     return `<label>${esc(f.l)}<select name="${f.k}">${opts}</select></label>`;
   }
-  if (f.t === 'num') return `<label>${esc(f.l)}<input name="${f.k}" data-t="num" inputmode="decimal" value="${esc(v == null ? '' : v)}"${ph}${req}></label>`;
+  if (f.t === 'num') return `<label>${esc(f.l)}<input name="${f.k}" data-t="num" inputmode="decimal" value="${esc(zahlFeld(v))}"${ph}${req}></label>`;
   return `<label>${esc(f.l)}<input name="${f.k}" type="${f.t || 'text'}" value="${esc(v == null ? '' : v)}"${ph}${req}></label>`;
 }
 function posRow(p = {}) {
   return `<div class="posrow">
     <input data-f="name" placeholder="Bezeichnung" value="${esc(p.name)}" aria-label="Bezeichnung">
-    <input data-f="menge" inputmode="decimal" placeholder="Menge" value="${esc(p.menge == null ? '' : p.menge)}" aria-label="Menge">
+    <input data-f="menge" inputmode="decimal" placeholder="Menge" value="${esc(zahlFeld(p.menge))}" aria-label="Menge">
     <input data-f="einheit" placeholder="Einheit" value="${esc(p.einheit)}" aria-label="Einheit">
-    <input data-f="preis" inputmode="decimal" placeholder="€ je Einh." value="${esc(p.preis == null ? '' : p.preis)}" aria-label="Preis je Einheit">
+    <input data-f="preis" inputmode="decimal" placeholder="€ je Einh." value="${esc(zahlFeld(p.preis))}" aria-label="Preis je Einheit">
     <button type="button" class="x" data-act="posweg" aria-label="Position entfernen">×</button></div>`;
 }
 function posBlock(liste, titel = 'Positionen') {
@@ -185,7 +204,7 @@ function formAnsicht(v) {
       felder: [
         { k: 'name', l: 'Projektname (z. B. Hochzeitstorte Müller)', req: true },
         { k: 'kunde', l: 'Kunde' }, { k: 'kundeKontakt', l: 'Kontakt (Mail/Telefon)' },
-        { k: 'termin', l: 'Liefertermin', t: 'date' },
+        { k: 'termin', l: 'Liefertermin', t: 'date' }, { k: 'zeit', l: 'Uhrzeit (leer = ganztägig)', t: 'time' },
         { k: 'status', l: 'Status', t: 'sel', o: STATUS_P.map(s => [s, s]) },
         { k: 'aufschlag', l: 'Aufschlag in % (leer = Standard)', t: 'num' },
         { k: 'rezeptId', l: 'Rezept', t: 'sel', o: [['', '– keines –'], ...S.rezepte.map(r => [r.id, r.name])] },
@@ -222,10 +241,11 @@ function formAnsicht(v) {
   }
   if (n === 'planerForm') {
     const w = v.id ? finde(S.planer, v.id) : { datum: heute(), aufgabe: '', projektId: v.projektId || '', erledigt: false };
+    if (!w) { view = null; return tabAnsicht(); }
     return { titel: 'Planer-Eintrag', html: kopf('') + formHtml({
-      kind: 'planer', id: v.id, werte: w,
+      kind: 'planer', id: v.id, werte: w, extra: v.id ? `<div class="knopfreihe"><button type="button" class="ghost" data-act="kal-plan" data-id="${v.id}">In den Kalender</button><button type="button" class="ghost gefahr" data-act="plan-loeschen" data-id="${v.id}">Löschen</button></div>` : '',
       felder: [
-        { k: 'datum', l: 'Am Tag', t: 'date', req: true },
+        { k: 'datum', l: 'Am Tag', t: 'date', req: true }, { k: 'zeit', l: 'Uhrzeit (leer = ganztägig)', t: 'time' },
         { k: 'aufgabe', l: 'Was passiert (z. B. 3 Zwischenböden backen)', req: true },
         { k: 'projektId', l: 'Zu Projekt', t: 'sel', o: optProjekte('– ohne Projekt –') },
         { k: 'erledigt', l: 'Erledigt', t: 'check' }
@@ -237,6 +257,7 @@ function formAnsicht(v) {
       kind: 'rezepte', id: v.id, werte: w,
       felder: [
         { k: 'name', l: 'Name des Rezepts', req: true },
+        { k: 'groesse', l: 'Reicht für (26 cm, 30 x 40 cm oder 12 Stück)', p: 'z. B. 26 cm' },
         { k: 'zeit', l: 'Zeit (z. B. 3 Std. inkl. Kühlen)' },
         { k: 'zutaten', l: 'Zutaten (eine pro Zeile)', t: 'area', rows: 6 },
         { k: 'schritte', l: 'Zubereitung', t: 'area', rows: 8 },
@@ -292,7 +313,7 @@ function startSeite() {
   const warnLager = S.lager.filter(l => zahl(l.bestand) < zahl(l.min));
   const neueAnfragen = S.anfragen.filter(a => a.status === 'neu');
   const in14 = addTage(heute(), 14);
-  const termine = S.planer.filter(t => !t.erledigt && t.datum >= heute() && t.datum <= in14).sort((a, b) => a.datum.localeCompare(b.datum));
+  const termine = S.planer.filter(t => !t.erledigt && t.datum <= in14).concat(lieferungen().filter(t => t.datum <= in14)).sort(nachTermin);
   return `
   <div class="kacheln">
     <button class="kachel" data-act="seite" data-n="dokumente" data-filter="offen"><span class="k-zahl">${eur(summeOffen)}</span><span class="k-label">Offen (${offen.length})</span></button>
@@ -326,7 +347,7 @@ function projekteSeite() {
       const k = kalk(p);
       return `<li><button data-act="projekt" data-id="${p.id}"><span class="rtitel">${esc(p.name)}</span>
         <span class="rsub">${esc(p.kunde || 'ohne Kunde')}${p.termin ? ' · Lieferung ' + datumDE(p.termin) : ''} · ${eur(k.verkauf)}</span>
-        ${chip(p.status || 'Planung')}</button></li>`;
+        ${chip(p.status || 'Planung', 'st-' + (p.status || 'Planung').replace(' ', ''))}</button></li>`;
     }).join('')}</ul>` : '<p class="hinweis">Noch keine Projekte. Eine Torte anlegen, Zutaten und Preise eintragen, die Summe kommt automatisch.</p>'}
     <button class="primary" data-act="form" data-n="projektForm">+ Neues Projekt</button>`;
 }
@@ -341,7 +362,8 @@ function projektAnsicht(v) {
   return { titel: p.name, sub: p.kunde || '', html: `
     <div class="topbar"><button class="zur" data-act="zurueck">‹ Zurück</button>
       <div class="knopfreihe"><button class="ghost klein" data-act="form" data-n="projektForm" data-id="${p.id}">Bearbeiten</button></div></div>
-    <div class="chips">${chip(p.status || 'Planung', 'st-' + (p.status || 'Planung').replace(' ', ''))}${p.termin ? chip('Lieferung ' + datumDE(p.termin)) : ''}</div>
+    <div class="chips">${chip(p.status || 'Planung', 'st-' + (p.status || 'Planung').replace(' ', ''))}${p.termin ? chip('Lieferung ' + datumDE(p.termin) + (p.zeit ? ', ' + p.zeit + ' Uhr' : '')) : ''}</div>
+    ${p.termin && p.termin >= heute() ? `<button class="ghost kalknopf" data-act="kal-projekt" data-id="${p.id}">Liefertermin in den Kalender</button>` : ''}
     <section class="card kalk"><h3>Kalkulation</h3>
       <div class="zeile-l"><span>Material</span><span>${eur(k.mat)}</span></div>
       <div class="zeile-l"><span>Arbeit (${fmtN(k.std)} Std. à ${eur(E().stundensatz)})</span><span>${eur(k.arbeit)}</span></div>
@@ -422,36 +444,52 @@ function dokAnsicht(v) {
 }
 
 /* ---------- Planer ---------- */
+const terminText = (datum, zeit) => datumDE(datum) + (zeit ? ', ' + zeit + ' Uhr' : '');
+const nachTermin = (a, b) => (a.datum + (a.zeit || '')).localeCompare(b.datum + (b.zeit || ''));
+/* Offene Liefertermine aus den Projekten stehen mit im Planer */
+const lieferungen = () => S.projekte.filter(p => p.termin && p.status !== 'Geliefert' && p.termin >= heute()).map(p => ({ lieferung: p.id, datum: p.termin, zeit: p.zeit || '', aufgabe: 'Lieferung: ' + p.name, kunde: p.kunde }));
+/* Ohne Uhrzeit erinnert der Kalender am Vorabend um 18:00 Uhr, mit Uhrzeit einen Tag und zwei Stunden vorher */
+function alsKalender(t, uid) {
+  const [j, m, d] = t.datum.split('-').map(Number), [h, min] = (t.zeit || '0:0').split(':').map(Number), p = P(t.lieferung || t.projektId);
+  return { uid, titel: t.aufgabe, start: new Date(j, m - 1, d, h, min), ganztags: !t.zeit, minuten: 60, alarme: t.zeit ? [1440, 120] : [360], notiz: p ? [p.name, p.kunde].filter(Boolean).join(', ') : '' };
+}
+const kalenderListe = () => S.planer.filter(t => !t.erledigt && t.datum >= heute()).map(t => alsKalender(t, 'lougenuss-plan-' + t.id))
+  .concat(lieferungen().map(t => alsKalender(t, 'lougenuss-lieferung-' + t.lieferung)));
+async function inKalender(liste, name) { if (await kalenderTermine(liste, name)) toast(liste.length === 1 ? 'Termin bereit. Im Kalender auf „Hinzufügen“ tippen.' : liste.length + ' Termine bereit. Im Kalender auf „Alle hinzufügen“ tippen.'); }
 function planerZeile(t, mitProjekt = true) {
+  if (t.lieferung) return `<div class="plan liefer"><span class="pkt" aria-hidden="true"></span><button class="plan-txt" data-act="projekt" data-id="${t.lieferung}"><strong>${esc(t.aufgabe)}</strong><small>${terminText(t.datum, t.zeit)}${t.kunde ? ' · ' + esc(t.kunde) : ''}</small></button></div>`;
+  const spaet = !t.erledigt && t.datum < heute();
   const p = P(t.projektId);
   return `<div class="plan${t.erledigt ? ' fertig' : ''}">
     <button class="haken" data-act="plan-toggle" data-id="${t.id}" aria-label="Erledigt umschalten">${t.erledigt ? '✓' : ''}</button>
-    <div class="plan-txt"><strong>${esc(t.aufgabe)}</strong><small>${datumDE(t.datum)}${mitProjekt && p ? ' · ' + esc(p.name) : ''}</small></div>
-    <button class="x" data-act="plan-loeschen" data-id="${t.id}" aria-label="Löschen">×</button></div>`;
+    <button class="plan-txt" data-act="form" data-n="planerForm" data-id="${t.id}"><strong>${esc(t.aufgabe)}</strong><small${spaet ? ' class="rot"' : ''}>${spaet ? 'Noch offen vom ' : ''}${terminText(t.datum, t.zeit)}${mitProjekt && p ? ' · ' + esc(p.name) : ''}</small></button></div>`;
 }
 function planerSeite() {
-  const liste = [...S.planer].sort((a, b) => a.datum.localeCompare(b.datum));
+  const alt = S.planer.filter(t => t.erledigt && t.datum < heute()).sort((a, b) => nachTermin(b, a)), kal = kalenderListe().length;
+  const liste = S.planer.filter(t => !alt.includes(t)).concat(lieferungen()).sort(nachTermin);
   const gruppen = {};
   liste.forEach(t => { (gruppen[t.datum] = gruppen[t.datum] || []).push(t); });
   const tage = Object.keys(gruppen);
   return `${tage.length ? tage.map(tag => `<section class="tag"><h3>${new Date(tag + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}${tag === heute() ? ' · heute' : ''}</h3>
     ${gruppen[tag].map(t => planerZeile(t)).join('')}</section>`).join('') : '<p class="hinweis">Noch nichts eingeplant. Ein Tag, eine Aufgabe, fertig.</p>'}
-    <button class="primary" data-act="form" data-n="planerForm">+ Planer-Eintrag</button>`;
+    <div class="knopfreihe"><button class="primary" data-act="form" data-n="planerForm">+ Planer-Eintrag</button>
+    ${kal ? `<button class="ghost" data-act="kal-alle">${kal === 1 ? 'Termin' : 'Alle ' + kal + ' Termine'} in den Handy-Kalender</button>` : ''}</div>
+    ${alt.length ? `<details class="alt"><summary>Erledigt (${alt.length})</summary>${alt.slice(0, 60).map(t => planerZeile(t)).join('')}</details>` : ''}`;
 }
 
 /* ---------- Mehr & Unterseiten ---------- */
 function mehrSeite() {
   const user = (window.Cloud && Cloud.user()) || '';
   const konto = user ? 'Angemeldet als ' + esc(user.split('@')[0].replace(/^./, c => c.toUpperCase())) + ' · Sync in der Cloud' : 'Nur auf diesem Gerät gespeichert';
-  const gruppe = (titel, items) => `<h3 class="gruppe">${titel}</h3><ul class="liste">${items.map(([n, t, s, ic]) =>
-    `<li><button data-act="seite" data-n="${n}"><span class="ic" aria-hidden="true">${ic}</span><span class="txt"><span class="rtitel">${t}</span><span class="rsub">${s}</span></span></button></li>`).join('')}</ul>`;
+  const gruppe = (titel, items) => `<h3 class="gruppe">${titel}</h3><ul class="liste">${items.map(([n, t, s]) =>
+    `<li><button data-act="seite" data-n="${n}"><span class="ic">${sym(n)}</span><span class="txt"><span class="rtitel">${t}</span><span class="rsub">${s}</span></span></button></li>`).join('')}</ul>`;
   return `
     <section class="card konto"><div><h3>Konto</h3><p class="hinweis">${konto}</p></div>
       ${user ? '<button class="ghost klein" data-act="abmelden">Abmelden</button>' : ''}</section>
-    ${gruppe('Verwaltung', [['rezepte', 'Rezepte', 'Torten-Rezepte und Grundteige', '📖'], ['lager', 'Material', 'Bestand und Mindestmengen', '📦'],
-      ['anfragen', 'Anfragen', 'Neue Wünsche von Kunden', '✉️'], ['galerie', 'Galerie', 'Fotos der fertigen Arbeiten', '🖼️']])}
-    ${gruppe('Auswertung', [['stunden', 'Stunden', 'Alle Arbeitszeiten', '⏱️'], ['auswertung', 'Auswertung', 'Umsatz, Kosten und CSV-Export', '📊']])}
-    ${gruppe('Einrichtung', [['einstellungen', 'Einstellungen', 'Firmendaten, Stundensatz, Aufschlag', '⚙️']])}
+    ${gruppe('Verwaltung', [['rezepte', 'Rezepte', 'Auf jede Form umrechnen'], ['lager', 'Material', 'Bestand und Mindestmengen'],
+      ['anfragen', 'Anfragen', 'Neue Wünsche von Kunden'], ['galerie', 'Galerie', 'Fotos der fertigen Arbeiten']])}
+    ${gruppe('Auswertung', [['stunden', 'Stunden', 'Alle Arbeitszeiten'], ['auswertung', 'Auswertung', 'Umsatz, Kosten und CSV-Export']])}
+    ${gruppe('Einrichtung', [['einstellungen', 'Einstellungen', 'Firmendaten, Stundensatz, Aufschlag']])}
     <section class="card"><h3>Sichern</h3><p class="hinweis">Zusätzlich zur Cloud kannst du eine Datei als Sicherung speichern.</p>
       <div class="knopfreihe"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="import-json">Backup laden</button></div>
       <button class="ghost gefahr" data-act="alles-loeschen">Alle Daten löschen</button></section>
@@ -463,7 +501,7 @@ function rezeptListe() {
   const l = S.rezepte.filter(r => !q || r.name.toLowerCase().includes(q) || (r.zutaten || '').toLowerCase().includes(q))
     .sort((a, b) => a.name.localeCompare(b.name, 'de'));
   if (!l.length) return `<p class="hinweis">${S.rezepte.length ? 'Nichts gefunden.' : 'Noch keine Rezepte. Tippe unten auf „+ Rezept“.'}</p>`;
-  return `<ul class="liste">${l.map(r => `<li><button data-act="rezept" data-id="${r.id}"><span class="rtitel">${esc(r.name)}</span><span class="rsub">${esc(r.zeit || 'ohne Zeitangabe')}</span></button></li>`).join('')}</ul>`;
+  return `<ul class="liste">${l.map(r => `<li><button data-act="rezept" data-id="${r.id}"><span class="rtitel">${esc(r.name)}</span><span class="rsub">${esc([r.groesse && 'Für ' + r.groesse, r.zeit].filter(Boolean).join(' · ') || 'ohne Größe und Zeit')}</span></button></li>`).join('')}</ul>`;
 }
 function rezepteSeite() {
   return `<input class="suche" type="search" placeholder="Rezept oder Zutat suchen" value="${esc(rsuche)}" data-input="rsuche">
@@ -472,11 +510,10 @@ function rezepteSeite() {
 }
 function rezeptAnsicht(v) {
   const r = R(v.id); if (!r) { view = null; return tabAnsicht(); }
-  const zs = (r.zutaten || '').split('\n').filter(Boolean);
   return { titel: r.name, sub: r.zeit || '', html: `
     <div class="topbar"><button class="zur" data-act="zurueck">‹ Zurück</button>
       <div class="knopfreihe"><button class="ghost klein" data-act="form" data-n="rezeptForm" data-id="${r.id}">Bearbeiten</button></div></div>
-    <section class="card"><h3>Zutaten</h3>${zs.length ? `<ul class="zutaten">${zs.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : '<p class="hinweis">–</p>'}</section>
+    ${groesseKarte(r)}
     <section class="card"><h3>Zubereitung</h3><div class="text hand">${esc(r.schritte).replace(/\n/g, '<br>') || '–'}</div></section>
     ${r.notiz ? `<section class="card"><h3>Notiz</h3><p>${esc(r.notiz).replace(/\n/g, '<br>')}</p></section>` : ''}
     <div class="knopfreihe"><button class="ghost gefahr" data-act="rezept-loeschen" data-id="${r.id}">Rezept löschen</button></div>` };
@@ -685,7 +722,10 @@ document.addEventListener('click', e => {
     case 'projekt-loeschen': { const p = P(id); if (!p || !confirm(`Projekt „${p.name}“ löschen? Stunden und Planer-Einträge bleiben, verlieren aber die Zuordnung.`)) return; S.projekte = S.projekte.filter(x => x.id !== id); S.planer.forEach(x => { if (x.projektId === id) x.projektId = null; }); S.stunden.forEach(x => { if (x.projektId === id) x.projektId = null; }); speichern(); view = null; stapel = []; return render(); }
     case 'stunde-loeschen': { if (!confirm('Eintrag löschen?')) return; S.stunden = S.stunden.filter(x => x.id !== id); speichern(); return render(); }
     case 'plan-toggle': { const x = finde(S.planer, id); if (x) { x.erledigt = !x.erledigt; speichern(); render(true); if (x.erledigt) { const b = document.querySelector(`[data-act="plan-toggle"][data-id="${id}"]`); if (b) b.classList.add('pop'); toast('Erledigt ✓'); } } return; }
-    case 'plan-loeschen': { if (!confirm('Eintrag löschen?')) return; S.planer = S.planer.filter(x => x.id !== id); speichern(); return render(); }
+    case 'plan-loeschen': { if (!confirm('Eintrag löschen?')) return; S.planer = S.planer.filter(x => x.id !== id); speichern(); return view && view.n === 'planerForm' ? zurueck() : render(); }
+    case 'kal-plan': { const x = finde(S.planer, id); if (x) inKalender([alsKalender(x, 'lougenuss-plan-' + id)], 'Termin'); return; }
+    case 'kal-projekt': { const x = lieferungen().find(y => y.lieferung === id); if (x) inKalender([alsKalender(x, 'lougenuss-lieferung-' + id)], 'Lieferung'); return; }
+    case 'kal-alle': inKalender(kalenderListe(), 'Lougenuss Termine'); return;
     case 'lager-add': { const l = L(id); if (!l) return; l.bestand = Math.max(0, zahl(l.bestand) + zahl(t.dataset.d)); speichern(); return render(true); }
     case 'rezept-loeschen': { if (!confirm('Rezept wirklich löschen?')) return; S.rezepte = S.rezepte.filter(x => x.id !== id); speichern(); view = null; stapel = []; return render(); }
     case 'anfrage-projekt': { const aa = A(id); if (!aa) return; const p = anfrageZuProjekt(aa); toast('Projekt angelegt.'); return gehe({ n: 'projekt', id: p.id }); }
@@ -708,7 +748,7 @@ document.addEventListener('click', e => {
     }
     case 'abmelden': if (window.Cloud) Cloud.logout(); return;
     case 'alles-loeschen': {
-      if (!confirm('Wirklich ALLE Daten auf diesem Gerät löschen? Vorher lieber exportieren.')) return;
+      if (!confirm('Wirklich ALLE Daten löschen? Das gilt auch für die Cloud und damit für alle Geräte. Vorher lieber ein Backup speichern.')) return;
       if (!confirm('Bist du sicher? Das lässt sich nicht rückgängig machen.')) return;
       S = leer(); speichern(); view = null; stapel = []; toast('Alles gelöscht.'); return render();
     }
@@ -723,7 +763,7 @@ document.addEventListener('change', e => {
     f.text().then(txt => {
       const d = JSON.parse(txt);
       if (!d || !d.einstellungen || !Array.isArray(d.dokumente)) throw new Error('falsch');
-      if (!confirm('Die aktuellen Daten durch das Backup ersetzen?')) return;
+      if (!confirm('Die aktuellen Daten durch das Backup ersetzen? Das gilt auch für die Cloud.')) return;
       const b = leer(); S = Object.assign(b, d, { einstellungen: Object.assign(b.einstellungen, d.einstellungen) });
       speichern(); view = null; stapel = []; render(); toast('Backup eingespielt.');
     }).catch(() => toast('Diese Datei ist kein Cockpit-Backup.'));

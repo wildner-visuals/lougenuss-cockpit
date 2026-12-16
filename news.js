@@ -1,13 +1,13 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-10-optik';
+  const NEWS_ID = '2026-12-17-groessen';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
-    ['Weicher:', 'Seiten blenden sanft ein, Karten und Listen kommen gestaffelt.'],
-    ['Planer:', 'Abhaken gibt jetzt eine kleine Erfolgsanimation und eine Bestätigung.'],
-    ['Größere Knöpfe:', 'Alle Tipp-Flächen sind mindestens 44 px groß.'],
-    ['Support:', 'Oben rechts kannst du Julius direkt schreiben, wenn etwas klemmt.']
+    ['Rezepte umrechnen:', 'Trag beim Rezept die Form ein, zum Beispiel 26 cm. Danach rechnet es sich auf jede runde oder eckige Form um, auch auf mehrere Etagen.'],
+    ['Handy-Kalender:', 'Im Planer landen alle Termine und Lieferungen mit einem Tipp in deinem Kalender, mit Erinnerung am Vortag.'],
+    ['Planer:', 'Liefertermine stehen jetzt mit drin, Termine haben eine Uhrzeit und lassen sich durch Antippen ändern.'],
+    ['Beträge:', '„1.250,50“ wird jetzt richtig gelesen.']
   ];
   const KEY = 'lougenuss-cockpit.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

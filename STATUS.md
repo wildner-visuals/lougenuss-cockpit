@@ -27,3 +27,10 @@ Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Servic
 - Sanfte Seitenwechsel (gestaffelt), Erfolgsanimation beim Abhaken im Planer, Tipp-Flächen ab 44 px
 - Anmeldefenster im warmen App-Design (per style.css, cloud.js unverändert)
 - Support-Fenster (`hilfe.js` aus `_gemeinsam`) und Neuigkeiten-Fenster (`news.js`, NEWS_ID 2026-12-10-optik)
+
+## Änderung 17.12.2026 (SW v12)
+- `groesse.js` + `mengen.js` (Kopie aus Kochbuch-App): Rezepte auf andere Formen umrechnen. Grund für den Rechenweg über die Grundfläche: Bei gleicher Höhe wächst der Teig mit der Fläche, nicht mit dem Durchmesser. Etagen werden addiert. Neues Feld `rezepte[].groesse`.
+- `kalender.js` (aus `_gemeinsam`): Planer-Termine und Lieferungen in den Handy-Kalender, ohne Server. Neues Feld `zeit` bei Planer und Projekt. Erneutes Übergeben nutzt dieselbe Termin-Kennung.
+- Behoben: „1.250,50“ wurde als 1,25 gelesen; nach Mitternacht galt noch das Datum vom Vortag; überfällige Aufgaben fehlten auf der Übersicht; Planer-Einträge ließen sich nicht bearbeiten; der Text bei „Alle Daten löschen“ verschwieg die Cloud.
+- Optik: Linien-Symbole statt Emojis, Systemschriften passend zum Stil, dunklere Knöpfe für besseren Kontrast.
+- Offen: Einstellung „Mahnfrist“ wird nirgends ausgewertet. Summen in Listen sind ohne Umsatzsteuer, falls Kleinunternehmer ausgeschaltet ist.
