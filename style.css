@@ -299,3 +299,46 @@ button.plan-txt { border: 0; background: none; text-align: left; padding: 4px 0;
 #subtitle { margin: 2px 0 0 52px; } #subtitle:empty { display: none; }
 .groesse .ghost { margin: 12px 0; } .formen + .hinweis { margin-top: 10px; }
 .liste-btn { padding: 8px 0; min-height: 48px; font-weight: 600; color: var(--accent-dark); }
+
+/* ---------- Optik-Runde 2, 17. Dezember 2026: ein Terrakotta, dunkle Ansicht, Mahnfrist ---------- */
+:root { --accent: #B5563A; --feld: #fff; }
+.logo { border-radius: 11px; }
+.hh-send, .hh-stars button[aria-pressed="true"] { color: #fff !important; }
+.chip.st-ueber { background: #A93820; color: #fff; }
+.zahlung { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.zahlung:first-of-type { border-top: 0; padding-top: 0; } .zahlung:last-child { padding-bottom: 0; }
+.zahlung b { font: 600 22px/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+.zname { background: none; border: 0; padding: 0; text-align: left; min-height: 44px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.zahlung small { color: var(--muted); font-size: 14px; }
+.zahlung .primary, .spaeter { grid-column: 1 / -1; } .zahlung .primary { margin-top: 6px; }
+/* Termine in einer Karte: Trennlinien statt Kasten im Kasten */
+.card .plan { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; margin: 0; box-shadow: none; }
+.card h3 + .plan { border-top: 0; padding-top: 4px; } .card .plan:last-child { padding-bottom: 0; }
+.haken { border-color: #C98A73; color: transparent; } .plan.fertig .haken { color: var(--card); }
+form select { -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%) !important; background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50% !important; background-size: 6px 6px !important; background-repeat: no-repeat !important; padding-right: 36px !important; }
+.news-blatt ul { list-style: none; padding: 0; } .news-blatt h2 { font-size: 26px; }
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #1B1411; --card: #271D18; --text: #F5EAE0; --muted: #BDAA9B; --line: #40322A; --accent-dark: #F2AD94; --soft: #3A2A22; --rose: #8A5B4A; --ok: #B2D099; --warn: #FF9F88; --feld: #1B1411; }
+  #app { background: radial-gradient(900px 500px at 100% -10%, rgba(181, 86, 58, .22), transparent 60%); }
+  .tabbar { background: rgba(39, 29, 24, .95); }
+  .card.warnung, .plan.liefer { background: #34211A; border-color: #5E3A2D; } .card .plan.liefer { background: none; }
+  .kalk { background: linear-gradient(180deg, #271D18, #30221B); }
+  .liste button:hover, .lager.knapp { background: #30221B; }
+  .chip.st-bezahlt, .chip.st-angenommen, .chip.st-Fertig, .chip.st-Geliefert { background: #2C3A22; }
+  .chip.st-offen, .chip.st-neu { background: #4A261C; } .chip.st-ueber { background: #FF9F88; color: #3A120A; }
+  .chip.st-entwurf, .chip.st-Anfrage, .chip.st-Planung { background: #392F29; } .chip.st-InArbeit { background: var(--soft); }
+  form input:not([type=checkbox]), form textarea, form select, .suche, .masse input { background-color: var(--feld); }
+  body #cl { background: radial-gradient(700px 400px at 100% 0%, rgba(181, 86, 58, .28), transparent 60%), var(--bg) !important; }
+  body #cl select, body #cl input { background-color: var(--feld) !important; }
+  .seg button.on { background: #57402F; } .faktor span { color: var(--muted); }
+  .primary:active { background: #9C472B; } .fotos figcaption .klein.on { color: #1B1411; }
+  .card, .liste, .plan, .kachel, .blatt { box-shadow: none; }
+  #toast { background: #F5EAE0; color: #2A1D16; }
+  .news-hg { background: rgba(0, 0, 0, .6); }
+  .pkt { background: #E08A6C; }
+  .blatt { border-color: transparent; color-scheme: light; } .blatt .bkopf h3 { color: #9C472B; }
+}
+/* Material: Name bündig, Plus und Minus als erkennbare Knöpfe */
+.liste .lrow .lname { padding: 0; min-height: 48px; justify-content: center; } .lrow .rtitel { padding-right: 0; }
+.liste .menge button { width: 48px; min-height: 48px; padding: 0; align-items: center; justify-content: center; border-radius: 50%; background: var(--soft); font-size: 22px; line-height: 1; }
+.knopfreihe .gefahr { flex-basis: 100%; }

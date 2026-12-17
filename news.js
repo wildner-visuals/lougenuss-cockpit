@@ -1,13 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-17-groessen';
+  const NEWS_ID = '2026-12-17-optik2';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
-    ['Rezepte umrechnen:', 'Trag beim Rezept die Form ein, zum Beispiel 26 cm. Danach rechnet es sich auf jede runde oder eckige Form um, auch auf mehrere Etagen.'],
-    ['Handy-Kalender:', 'Im Planer landen alle Termine und Lieferungen mit einem Tipp in deinem Kalender, mit Erinnerung am Vortag.'],
-    ['Planer:', 'Liefertermine stehen jetzt mit drin, Termine haben eine Uhrzeit und lassen sich durch Antippen ändern.'],
-    ['Beträge:', '„1.250,50“ wird jetzt richtig gelesen.']
+    ['Überfällige Rechnungen:', 'Nach deiner Mahnfrist (Einstellungen) schlägt das Cockpit eine Erinnerung vor. Verschickt wird nichts von allein.'],
+    ['Neues Aussehen:', 'Blüte als Symbol wie auf deiner Website, dazu eine dunkle Ansicht, die dem Handy folgt.']
   ];
   const KEY = 'lougenuss-cockpit.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

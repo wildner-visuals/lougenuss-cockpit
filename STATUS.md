@@ -33,4 +33,12 @@ Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Servic
 - `kalender.js` (aus `_gemeinsam`): Planer-Termine und Lieferungen in den Handy-Kalender, ohne Server. Neues Feld `zeit` bei Planer und Projekt. Erneutes Übergeben nutzt dieselbe Termin-Kennung.
 - Behoben: „1.250,50“ wurde als 1,25 gelesen; nach Mitternacht galt noch das Datum vom Vortag; überfällige Aufgaben fehlten auf der Übersicht; Planer-Einträge ließen sich nicht bearbeiten; der Text bei „Alle Daten löschen“ verschwieg die Cloud.
 - Optik: Linien-Symbole statt Emojis, Systemschriften passend zum Stil, dunklere Knöpfe für besseren Kontrast.
-- Offen: Einstellung „Mahnfrist“ wird nirgends ausgewertet. Summen in Listen sind ohne Umsatzsteuer, falls Kleinunternehmer ausgeschaltet ist.
+- Offen: Summen in Listen sind ohne Umsatzsteuer, falls Kleinunternehmer ausgeschaltet ist.
+
+## Optik-Runde 2, 17.12.2026 (SW v13)
+- Neues App-Symbol und Anmelde-Kopfbild: Blüte mit L wie auf der Website, auf Terrakotta statt Dunkelrot, damit man App und Website auf dem Handy unterscheidet. Das alte L war klein und hatte durchsichtige Ecken.
+- „Mahnfrist“ wird ausgewertet: Überfällige Rechnungen stehen auf der Übersicht über den Terminen. Vor Ablauf der Frist steht dort „Erinnern ab …“, danach der Knopf „Erinnerungstext kopieren“ (auch in der Rechnung). Es wird nichts verschickt. 0 Tage heißt: ab dem ersten Tag Verzug. Vorbild geprüft: QuickBooks und Autobooks (überfällig als eigener Zustand, Hinweis nur wenn nötig).
+- Offen: Das Cockpit merkt sich nicht, ob schon erinnert wurde. Das wäre eine neue Funktion.
+- Dunkle Ansicht folgt dem Handy. Der Rechnungsbogen bleibt weiß, weil er so gedruckt wird.
+- Ein Terrakotta (#B5563A) statt zwei, weil Weiß auf dem helleren schlecht lesbar war. Termine ohne Kasten im Kasten, Plus und Minus beim Material als runde Knöpfe.
+- Getestet mit erfundenen Daten. Nicht getestet: echtes iPhone, Ausdruck auf Papier.

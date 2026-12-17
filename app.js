@@ -63,6 +63,12 @@ const L = id => finde(S.lager, id), A = id => finde(S.anfragen, id), G = id => f
 const sumPos = pos => (pos || []).reduce((s, p) => s + zahl(p.menge) * zahl(p.preis), 0);
 const dokSumme = d => sumPos(d.positionen);
 const faelligAm = d => addTage(d.datum, d.zahlungsziel != null ? d.zahlungsziel : E().zahlungsziel);
+// Mahnfrist: so viele Tage nach Fälligkeit schlägt das Cockpit eine Erinnerung vor. Es verschickt nichts selbst.
+const mahnfrist = () => Math.max(0, Math.round(E().mahnfrist == null ? 7 : zahl(E().mahnfrist)));
+const erinnernAb = d => addTage(faelligAm(d), Math.max(1, mahnfrist()));
+const ueberfaellig = d => d.art === 'rechnung' && d.status === 'offen' && tageUeber(d) > 0;
+const mahnReif = d => ueberfaellig(d) && heute() >= erinnernAb(d);
+const tageText = n => n === 1 ? 'seit 1 Tag' : `seit ${n} Tagen`;
 const tageUeber = d => Math.round((new Date(heute() + 'T12:00:00') - new Date(faelligAm(d) + 'T12:00:00')) / 86400000);
 const projektStunden = pid => S.stunden.filter(s => s.projektId === pid).reduce((s, x) => s + zahl(x.stunden), 0);
 function kalk(p) {
@@ -307,7 +313,7 @@ function formAnsicht(v) {
 function startSeite() {
   const offen = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'offen');
   const summeOffen = offen.reduce((s, d) => s + dokSumme(d), 0);
-  const ueber = offen.filter(d => tageUeber(d) > 0);
+  const ueber = offen.filter(ueberfaellig).sort((a, b) => tageUeber(b) - tageUeber(a));
   const jahr = String(new Date().getFullYear());
   const umsatz = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'bezahlt' && jahrVon(d.bezahltAm) === jahr).reduce((s, d) => s + dokSumme(d), 0);
   const warnLager = S.lager.filter(l => zahl(l.bestand) < zahl(l.min));
@@ -326,12 +332,12 @@ function startSeite() {
     <button class="ghost" data-act="form" data-n="projektForm">+ Projekt</button>
     <button class="ghost" data-act="form" data-n="stundeForm">+ Stunden</button>
   </div>
+  ${ueber.length ? `<section class="card warnung"><h3>Überfällige Zahlungen</h3>
+    ${ueber.map(d => `<div class="zahlung"><button class="zname" data-act="dok" data-id="${d.id}"><strong>${esc(d.kunde || d.nr)}</strong><small>${esc(d.nr)} · ${tageText(tageUeber(d))}</small></button><b>${eur(dokSumme(d))}</b>
+    ${mahnReif(d) ? `<button class="primary klein" data-act="erinnern" data-id="${d.id}">Erinnerungstext kopieren</button>` : `<small class="spaeter">Erinnern ab ${datumDE(erinnernAb(d))}</small>`}</div>`).join('')}</section>` : ''}
   <section class="card"><h3>Nächste Termine (14 Tage)</h3>
     ${termine.length ? termine.map(t => planerZeile(t)).join('') : '<p class="hinweis">Nichts geplant in den nächsten 14 Tagen.</p>'}
   </section>
-  ${ueber.length ? `<section class="card warnung"><h3>Offene Zahlungen</h3>
-    ${ueber.map(d => `<div class="zeile-l"><span><strong>${esc(d.nr)}</strong> · ${esc(d.kunde)} · ${eur(dokSumme(d))}<br><small>seit ${tageUeber(d)} Tagen fällig</small></span>
-    <button class="ghost klein" data-act="erinnern" data-id="${d.id}">Erinnerung</button></div>`).join('')}</section>` : ''}
   ${warnLager.length ? `<section class="card warnung"><h3>Material fast leer</h3>
     ${warnLager.map(l => `<div class="zeile-l"><span>${esc(l.name)}</span><span class="rot">${fmtN(l.bestand)} ${esc(l.einheit || '')} (min. ${fmtN(l.min)})</span></div>`).join('')}</section>` : ''}`;
 }
@@ -400,10 +406,11 @@ function dokSeite() {
     ${liste.length ? `<ul class="liste">${liste.map(d => `<li><button data-act="dok" data-id="${d.id}">
       <span class="rtitel">${esc(d.nr || '–')} · ${esc(d.kunde || 'ohne Name')}</span>
       <span class="rsub">${d.art === 'angebot' ? 'Angebot' : 'Rechnung'} · ${datumDE(d.datum)} · ${eur(dokSumme(d))}</span>
-      ${chip(statusText(d), 'st-' + (d.status || ''))}</button></li>`).join('')}</ul>` : '<p class="hinweis">Noch nichts da.</p>'}
+      ${dokChip(d)}</button></li>`).join('')}</ul>` : '<p class="hinweis">Noch nichts da.</p>'}
     <div class="knopfreihe"><button class="primary" data-act="form" data-n="dokForm" data-art="angebot">+ Angebot</button>
     <button class="ghost" data-act="form" data-n="dokForm" data-art="rechnung">+ Rechnung</button></div>`;
 }
+const dokChip = d => ueberfaellig(d) ? chip('Überfällig', 'st-ueber') : chip(statusText(d), 'st-' + (d.status || ''));
 function statusText(d) {
   const m = { entwurf: 'Entwurf', gesendet: 'Gesendet', angenommen: 'Angenommen', offen: 'Offen', bezahlt: 'Bezahlt' };
   return m[d.status] || d.status || '';
@@ -432,12 +439,13 @@ function dokAnsicht(v) {
   const istAngebot = d.art === 'angebot';
   const aktionen = [
     !istAngebot && d.status !== 'bezahlt' ? `<button class="primary" data-act="dok-bezahlt" data-id="${d.id}">Als bezahlt markieren</button>` : '',
+    mahnReif(d) ? `<button class="ghost" data-act="erinnern" data-id="${d.id}">Erinnerungstext kopieren</button>` : '',
     istAngebot ? `<button class="primary" data-act="in-rechnung" data-id="${d.id}">In Rechnung umwandeln</button>` : ''
   ].join('');
   return { titel: d.nr || (istAngebot ? 'Angebot' : 'Rechnung'), sub: d.kunde || '', html: `
     <div class="topbar noprint"><button class="zur" data-act="zurueck">‹ Zurück</button>
       <div class="knopfreihe"><button class="ghost klein" data-act="form" data-n="dokForm" data-id="${d.id}">Bearbeiten</button></div></div>
-    <div class="chips noprint">${chip(statusText(d), 'st-' + (d.status || ''))}</div>
+    <div class="chips noprint">${dokChip(d)}${ueberfaellig(d) ? chip(`${tageText(tageUeber(d))} fällig`) : ''}${ueberfaellig(d) && !mahnReif(d) ? chip('Erinnern ab ' + datumDE(erinnernAb(d))) : ''}</div>
     <div class="knopfreihe noprint">${aktionen}<button class="ghost" data-act="drucken">Drucken / als PDF sichern</button></div>
     ${blatt(d)}
     <div class="knopfreihe noprint"><button class="ghost gefahr" data-act="dok-loeschen" data-id="${d.id}">Löschen</button></div>` };
@@ -604,7 +612,7 @@ function einstellungenSeite() {
       { k: 'adresse', l: 'Adresse (für Rechnungen)', t: 'area', rows: 2 },
       { k: 'kontakt', l: 'Kontakt (Mail, Telefon)' }, { k: 'steuernummer', l: 'Steuernummer (falls vorhanden)' },
       { k: 'stundensatz', l: 'Stundensatz in €', t: 'num' }, { k: 'aufschlag', l: 'Standard-Aufschlag in %', t: 'num' },
-      { k: 'zahlungsziel', l: 'Zahlungsziel in Tagen', t: 'num' }, { k: 'mahnfrist', l: 'Erinnern nach wie vielen Tagen Verzug', t: 'num' },
+      { k: 'zahlungsziel', l: 'Zahlungsziel in Tagen', t: 'num' }, { k: 'mahnfrist', l: 'Mahnfrist: Erinnerung vorschlagen nach Tagen Verzug', t: 'num' },
       { k: 'kleinunternehmer', l: 'Kleinunternehmer (keine USt auf der Rechnung)', t: 'check' },
       { k: 'zahlungshinweis', l: 'Zahlungshinweis auf der Rechnung (Bankverbindung)', t: 'area', rows: 3 }
     ] }) };
