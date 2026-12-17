@@ -1,5 +1,9 @@
 # Status: Lougenuss-Cockpit
 
+## 18. Dezember 2026 (v14)
+- Umsatz je Monat als Diagramm in der Auswertung. Warum: Jahreszahl allein zeigt keine Spitzen.
+- Offen: nicht auf dem echten iPhone getestet.
+
 Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Service Worker v9)
 
 ## Version 1 (live, lokal im Browser)
