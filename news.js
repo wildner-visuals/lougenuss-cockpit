@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-17-optik2';
+  const NEWS_ID = '2026-12-18-monate';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
+    ['Umsatz je Monat:', 'In der Auswertung zeigt ein Diagramm, in welchen Monaten Geld eingegangen ist.'],
     ['Überfällige Rechnungen:', 'Nach deiner Mahnfrist (Einstellungen) schlägt das Cockpit eine Erinnerung vor. Verschickt wird nichts von allein.'],
     ['Neues Aussehen:', 'Blüte als Symbol wie auf deiner Website, dazu eine dunkle Ansicht, die dem Handy folgt.']
   ];

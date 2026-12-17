@@ -342,3 +342,10 @@ form select { -webkit-appearance: none; appearance: none; background-image: line
 .liste .lrow .lname { padding: 0; min-height: 48px; justify-content: center; } .lrow .rtitel { padding-right: 0; }
 .liste .menge button { width: 48px; min-height: 48px; padding: 0; align-items: center; justify-content: center; border-radius: 50%; background: var(--soft); font-size: 22px; line-height: 1; }
 .knopfreihe .gefahr { flex-basis: 100%; }
+
+/* Umsatz je Monat */
+.monate{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:130px;margin:10px 0 4px}
+.monate div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0;height:100%}
+.monate i{display:block;width:100%;min-height:2px;border-radius:5px 5px 2px 2px;background:var(--accent,#8f7bff);flex:none}
+.monate div{position:relative;padding-bottom:18px}
+.monate span{position:absolute;bottom:0;font-size:11px;opacity:.7}

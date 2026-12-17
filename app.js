@@ -589,6 +589,12 @@ function auswertungSeite(v) {
   const material = S.projekte.filter(p => ['Fertig', 'Geliefert'].includes(p.status) && jahrVon(p.termin) === jahr).reduce((s, p) => s + sumPos(p.positionen), 0);
   const std = S.stunden.filter(s => jahrVon(s.datum) === jahr).reduce((s, x) => s + zahl(x.stunden), 0);
   const gewinn = umsatz - material;
+  const monate = Array.from({ length: 12 }, (_, m) => bezahlt.filter(d => +String(d.bezahltAm).slice(5, 7) === m + 1).reduce((s, d) => s + dokSumme(d), 0));
+  const spitze = Math.max(...monate);
+  const diagramm = spitze > 0 ? `<section class="card"><h3>Umsatz je Monat</h3><div class="monate">${monate.map((x, m) => {
+    const name = new Date(2026, m, 1).toLocaleDateString('de-DE', { month: 'short' });
+    return `<div title="${name}: ${eur(x)}"><i style="height:${Math.round(x / spitze * 100)}%"></i><span>${name.slice(0, 1)}</span></div>`;
+  }).join('')}</div><p class="hinweis">Stärkster Monat: ${new Date(2026, monate.indexOf(spitze), 1).toLocaleDateString('de-DE', { month: 'long' })} mit ${eur(spitze)}.</p></section>` : '';
   return { titel: 'Auswertung', sub: 'Jahr ' + jahr, html: `
     <div class="topbar"><button class="zur" data-act="zurueck">‹ Zurück</button>
       <select class="jahr" data-act="jahr">${jahre.map(j => `<option${String(j) === jahr ? ' selected' : ''}>${j}</option>`).join('')}</select></div>
@@ -598,6 +604,7 @@ function auswertungSeite(v) {
       <div class="kachel"><span class="k-zahl">${eur(material)}</span><span class="k-label">Material</span></div>
       <div class="kachel"><span class="k-zahl">${fmtN(std)} Std.</span><span class="k-label">Arbeitszeit</span></div>
     </div>
+    ${diagramm}
     <section class="card"><div class="zeile-l gross"><span>Grob: Umsatz minus Material</span><span>${eur(gewinn)}</span></div>
       <p class="hinweis">Ohne Steuer, Versicherungen und Lohn für deine Stunden. Für die Steuer bitte mit deiner Steuerberatung abstimmen.</p></section>
     <div class="knopfreihe"><button class="ghost" data-act="csv-rechnungen" data-jahr="${jahr}">Rechnungen (CSV)</button>
