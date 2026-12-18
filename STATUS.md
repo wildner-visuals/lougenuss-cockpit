@@ -1,5 +1,10 @@
 # Status: Lougenuss-Cockpit
 
+## 18. Dezember 2026 (v17)
+- Die App öffnet immer auf „Heute“ (erste Leiste): heutige Termine und Lieferungen, offene Punkte von früher, überfällige Zahlungen, neue Anfragen. Beim Zurückkehren in die App wieder „Heute“, außer ein Formular ist offen. Warum: Julius will beim Öffnen zuerst sehen, was heute ansteht.
+- Das bisherige Übersichts-Dashboard (Kacheln, 14-Tage-Termine, Material) ist über „Dashboard“ auf der Heute-Seite erreichbar.
+- Offen: auf dem echten iPhone nicht getestet. Die Anzeige „Heute“ ist nur mit erfundenen Daten geprüft.
+
 ## 18. Dezember 2026 (v14)
 - Umsatz je Monat als Diagramm in der Auswertung. Warum: Jahreszahl allein zeigt keine Spitzen.
 - Offen: nicht auf dem echten iPhone getestet.
