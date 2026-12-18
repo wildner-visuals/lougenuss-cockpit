@@ -65,3 +65,9 @@ Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Servic
 ## Schalter Termine heute, 19.12.2026 (SW v21)
 - Neuer Schalter „Termine und Lieferungen von heute“ unter Einstellungen → Heute. Ist er aus, verschwindet die Heute-Karte. Grund: Julius wollte die Schalter für alle Karten.
 - Nur Syntax-Check, nicht im Browser geprüft.
+
+## Umzug auf den gemeinsamen Gruppenschutz, 19.12.2026 (SW v22)
+- `cloud.js` (Login, app_state) entfernt, dafür `gruppe.js` (data-app=lougenusscockpit, Schlüssel lougenuss-cockpit-v1). Grund: ein Weg für alle Apps; das Cockpit liest nur die allgemeine Gruppe. Julius hat den möglichen Datenverlust in der Testphase freigegeben. Alte Daten in `app_state` nicht übernommen, der Stand auf dem Gerät kommt in die erste Gruppe.
+- Unter Mehr steht die Gruppe statt Konto und Abmelden. Gruppen verwaltet der Knopf „🔑 Code“.
+- Das Cockpit bekommt „Lieferungen“ und „Neue Anfragen“.
+- Nur Syntax-Check, nicht im Browser geprüft.
