@@ -51,3 +51,8 @@ Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Servic
 - Dunkle Ansicht folgt dem Handy. Der Rechnungsbogen bleibt weiß, weil er so gedruckt wird.
 - Ein Terrakotta (#B5563A) statt zwei, weil Weiß auf dem helleren schlecht lesbar war. Termine ohne Kasten im Kasten, Plus und Minus beim Material als runde Knöpfe.
 - Getestet mit erfundenen Daten. Nicht getestet: echtes iPhone, Ausdruck auf Papier.
+
+## Heute einstellen, 19.12.2026 (SW v19)
+- Einstellungen → Heute: drei Schalter (Noch offen von früher, Überfällige Zahlungen, Neue Anfragen) steuern, was auf „Heute“ erscheint. Knopf „Heute einstellen“ direkt auf der Heute-Seite. Grund: Julius fand die Heute-Einstellungen nicht. Start auf „Heute“ war schon in v17 drin.
+- Offen: Termine und Lieferungen von heute bleiben immer sichtbar (kein Schalter).
+- Nicht im Browser geprüft, nur Syntax-Check.
