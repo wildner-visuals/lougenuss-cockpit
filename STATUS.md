@@ -56,3 +56,8 @@ Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Servic
 - Einstellungen → Heute: drei Schalter (Noch offen von früher, Überfällige Zahlungen, Neue Anfragen) steuern, was auf „Heute“ erscheint. Knopf „Heute einstellen“ direkt auf der Heute-Seite. Grund: Julius fand die Heute-Einstellungen nicht. Start auf „Heute“ war schon in v17 drin.
 - Offen: Termine und Lieferungen von heute bleiben immer sichtbar (kein Schalter).
 - Nicht im Browser geprüft, nur Syntax-Check.
+
+## Heute schlauer, 19.12.2026 (SW v20)
+- Reihenfolge auf „Heute“: erst überfällige Zahlungen, dann offen von früher, dann heute. Bei einem freien Tag steht ein kurzer Hinweis statt leerer Karten. Grund: Das Dringende soll zuerst auffallen.
+- Offen: Kein Schalter für die Termine von heute (Heute-Karte bleibt immer).
+- Nur Syntax-Check, nicht im Browser geprüft.
