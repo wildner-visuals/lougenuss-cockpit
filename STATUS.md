@@ -61,3 +61,7 @@ Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Servic
 - Reihenfolge auf „Heute“: erst überfällige Zahlungen, dann offen von früher, dann heute. Bei einem freien Tag steht ein kurzer Hinweis statt leerer Karten. Grund: Das Dringende soll zuerst auffallen.
 - Offen: Kein Schalter für die Termine von heute (Heute-Karte bleibt immer).
 - Nur Syntax-Check, nicht im Browser geprüft.
+
+## Schalter Termine heute, 19.12.2026 (SW v21)
+- Neuer Schalter „Termine und Lieferungen von heute“ unter Einstellungen → Heute. Ist er aus, verschwindet die Heute-Karte. Grund: Julius wollte die Schalter für alle Karten.
+- Nur Syntax-Check, nicht im Browser geprüft.
