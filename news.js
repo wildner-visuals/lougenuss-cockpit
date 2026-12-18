@@ -1,9 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-monate';
+  const NEWS_ID = '2026-12-18-kopie-vorjahr';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
+    ['Als Kopie anlegen:', 'Jedes Angebot und jede Rechnung lässt sich als Kopie mit neuer Nummer anlegen.'],
+    ['Vorjahr:', 'Auf der Startseite steht der Umsatz des Vorjahres neben dem aktuellen.'],
     ['Umsatz je Monat:', 'In der Auswertung zeigt ein Diagramm, in welchen Monaten Geld eingegangen ist.'],
     ['Überfällige Rechnungen:', 'Nach deiner Mahnfrist (Einstellungen) schlägt das Cockpit eine Erinnerung vor. Verschickt wird nichts von allein.'],
     ['Neues Aussehen:', 'Blüte als Symbol wie auf deiner Website, dazu eine dunkle Ansicht, die dem Handy folgt.']

@@ -316,6 +316,7 @@ function startSeite() {
   const ueber = offen.filter(ueberfaellig).sort((a, b) => tageUeber(b) - tageUeber(a));
   const jahr = String(new Date().getFullYear());
   const umsatz = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'bezahlt' && jahrVon(d.bezahltAm) === jahr).reduce((s, d) => s + dokSumme(d), 0);
+  const umsatzVor = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'bezahlt' && jahrVon(d.bezahltAm) === String(Number(jahr) - 1)).reduce((s, d) => s + dokSumme(d), 0);
   const warnLager = S.lager.filter(l => zahl(l.bestand) < zahl(l.min));
   const neueAnfragen = S.anfragen.filter(a => a.status === 'neu');
   const in14 = addTage(heute(), 14);
@@ -324,7 +325,7 @@ function startSeite() {
   <div class="kacheln">
     <button class="kachel" data-act="seite" data-n="dokumente" data-filter="offen"><span class="k-zahl">${eur(summeOffen)}</span><span class="k-label">Offen (${offen.length})</span></button>
     <button class="kachel" data-act="seite" data-n="dokumente" data-filter="offen"><span class="k-zahl${ueber.length ? ' warn' : ''}">${ueber.length}</span><span class="k-label">Überfällig</span></button>
-    <button class="kachel" data-act="seite" data-n="auswertung"><span class="k-zahl">${eur(umsatz)}</span><span class="k-label">Umsatz ${jahr}</span></button>
+    <button class="kachel" data-act="seite" data-n="auswertung"><span class="k-zahl">${eur(umsatz)}</span><span class="k-label">Umsatz ${jahr} · Vorjahr ${eur(umsatzVor)}</span></button>
     <button class="kachel" data-act="seite" data-n="anfragen"><span class="k-zahl${neueAnfragen.length ? ' warn' : ''}">${neueAnfragen.length}</span><span class="k-label">Neue Anfragen</span></button>
   </div>
   <div class="schnell">
@@ -440,7 +441,8 @@ function dokAnsicht(v) {
   const aktionen = [
     !istAngebot && d.status !== 'bezahlt' ? `<button class="primary" data-act="dok-bezahlt" data-id="${d.id}">Als bezahlt markieren</button>` : '',
     mahnReif(d) ? `<button class="ghost" data-act="erinnern" data-id="${d.id}">Erinnerungstext kopieren</button>` : '',
-    istAngebot ? `<button class="primary" data-act="in-rechnung" data-id="${d.id}">In Rechnung umwandeln</button>` : ''
+    istAngebot ? `<button class="primary" data-act="in-rechnung" data-id="${d.id}">In Rechnung umwandeln</button>` : '',
+    `<button class="ghost" data-act="kopie" data-id="${d.id}">Als Kopie anlegen</button>`
   ].join('');
   return { titel: d.nr || (istAngebot ? 'Angebot' : 'Rechnung'), sub: d.kunde || '', html: `
     <div class="topbar noprint"><button class="zur" data-act="zurueck">‹ Zurück</button>
@@ -685,6 +687,13 @@ function angebotAusProjekt(p) {
   const d = { id: uid(), art: 'angebot', nr: naechsteNr('angebot'), datum: heute(), kunde: p.kunde || '', kundeAdresse: '', projektId: p.id, status: 'entwurf', positionen: pos, angelegt: heute() };
   S.dokumente.push(d); speichern(); return d;
 }
+// Kopie eines Dokuments mit neuer Nummer: Angebote als Entwurf, Rechnungen offen
+function kopieDokument(d) {
+  const k = { id: uid(), art: d.art, nr: naechsteNr(d.art), datum: heute(), kunde: d.kunde || '', kundeAdresse: d.kundeAdresse || '', projektId: d.projektId || null,
+    status: d.art === 'angebot' ? 'entwurf' : 'offen', positionen: (d.positionen || []).map(x => ({ ...x })), angelegt: heute() };
+  if (d.art === 'rechnung') k.zahlungsziel = E().zahlungsziel;
+  S.dokumente.push(k); speichern(); return k;
+}
 function kopieAlsRechnung(d) {
   const r = { id: uid(), art: 'rechnung', nr: naechsteNr('rechnung'), datum: heute(), kunde: d.kunde, kundeAdresse: d.kundeAdresse, projektId: d.projektId || null, status: 'offen', zahlungsziel: E().zahlungsziel, positionen: (d.positionen || []).map(x => ({ ...x })), angelegt: heute() };
   S.dokumente.push(r); speichern(); return r;
@@ -731,6 +740,7 @@ document.addEventListener('click', e => {
       const p = P(id); if (!p) return;
       const d = angebotAusProjekt(p); toast('Angebot angelegt.'); return gehe({ n: 'dok', id: d.id });
     }
+    case 'kopie': { const d = D(id); if (!d) return; const k = kopieDokument(d); toast('Kopie angelegt.'); return gehe({ n: 'dok', id: k.id }); }
     case 'in-rechnung': { const d = D(id); if (!d) return; const r = kopieAlsRechnung(d); toast('Rechnung angelegt.'); return gehe({ n: 'dok', id: r.id }); }
     case 'dok-bezahlt': { const d = D(id); if (!d) return; d.status = 'bezahlt'; d.bezahltAm = heute(); speichern(); toast('Als bezahlt markiert.'); return render(); }
     case 'dok-loeschen': { const d = D(id); if (!d || !confirm(`${d.nr} wirklich löschen?`)) return; S.dokumente = S.dokumente.filter(x => x.id !== id); speichern(); view = null; stapel = []; return render(); }
