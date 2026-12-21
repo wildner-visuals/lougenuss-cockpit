@@ -74,3 +74,6 @@ Stand: 10.12.2026 (Version 1 mit drei Design-Runden plus Optik-Durchgang, Servic
 ## Umzug zurückgenommen, 19.12.2026 (SW v23)
 - Der Umzug auf Gruppen (v22) ist zurückgenommen: Das Cockpit bleibt beim Login mit Pan und Tinkerbell (`cloud.js`). Julius: lass es mit Pan und Tinkerbell. Die Heute-Einstellungen (v19 bis v21) bleiben.
 - Kein Heute-Eintrag fürs Cockpit, weil die Daten nicht in der allgemeinen Gruppe liegen.
+
+## 21.12.2026 Feinschliff-Durchgang
+- Knöpfe reagieren beim Antippen, sauberere Überschriften, sichtbarer Tastaturfokus; wo vorhanden: Support/Account scrollen mit statt zu verdecken, Anmelde-Tor in App-Farbe mit Symbol. Warum: Julius wollte alle Apps schöner und feiner. Geprüft: Mac (headless, erfundene Daten), nicht am iPhone.
