@@ -1,5 +1,10 @@
 # Status: Lougenuss-Cockpit
 
+## 21. Dezember 2026 (v25): neues Logo
+- Symbole der App (Favicon, Apple-Touch-Icon, 192 und 512) und der Kopf der Anmeldung (`kopf.svg`) zeigen das Logo von Julius. Das alte Bild mit Verlauf ist ersetzt.
+- Warum: Julius hat das Logo vorgegeben. Die Kopie in Jarvis (`Apps/Jarvis/apps/lougenuss`) wird mit `apps-holen.py` aktualisiert.
+- Service Worker VERSION v25, damit die neuen Symbole ankommen.
+
 ## 18. Dezember 2026 (v17)
 - Die App öffnet immer auf „Heute“ (erste Leiste): heutige Termine und Lieferungen, offene Punkte von früher, überfällige Zahlungen, neue Anfragen. Beim Zurückkehren in die App wieder „Heute“, außer ein Formular ist offen. Warum: Julius will beim Öffnen zuerst sehen, was heute ansteht.
 - Das bisherige Übersichts-Dashboard (Kacheln, 14-Tage-Termine, Material) ist über „Dashboard“ auf der Heute-Seite erreichbar.
