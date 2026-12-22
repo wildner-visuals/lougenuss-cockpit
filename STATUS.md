@@ -1,3 +1,9 @@
+## 22.12.2026 abends: Lebender Hintergrund
+- Neu: `szene.js` (gemeinsamer Baustein aus `_gemeinsam`), Motiv: Blüten und Puderzucker. Warum: Julius wollte alle Apps und Websites schöner, mit Animation im Hintergrund; jede soll ein eigenes, passendes Motiv haben.
+- 30 Bilder pro Sekunde, Pause beim Scrollen und im Hintergrund, Standbild bei „Bewegung reduzieren“. Warum: Akku und Lesbarkeit.
+- Roter Kasten um das Passwort-Auge entfernt.
+- Geprüft am Mac (headless, hell und dunkel, erfundene Daten). Nicht geprüft: iPhone, Akkuverbrauch, angemeldete Ansicht mit echten Daten.
+
 # Status: Lougenuss-Cockpit
 
 ## 22. Dezember 2026 (v28): Mehrwertsteuer einstellbar
