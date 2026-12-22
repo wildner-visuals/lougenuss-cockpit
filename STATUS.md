@@ -1,5 +1,10 @@
 # Status: Lougenuss-Cockpit
 
+## 22. Dezember 2026 (v27): tiefe Prüfung
+- Behoben: Speichern ohne Name oder Datum war möglich (Rechnung ohne Datum zeigte kaputtes Fälligkeitsdatum). Zeilen mit Preis ohne Namen wurden still verworfen. Ein Doppeltipp nach „In Rechnung umwandeln“ markierte die neue Rechnung gleich als bezahlt. Bei vollem Speicher stand trotzdem „Gespeichert“. Der Erinnerungstext nannte ohne Kleinunternehmer den Netto-Betrag. Rechnungszeilen ergaben teils 1 Cent neben der Summe.
+- Neu: Nachfrage vor dem Verwerfen ungespeicherter Eingaben, Warnung bei doppelter Rechnungsnummer, verpasste Lieferungen (14 Tage) auf „Heute“. Warum: nichts geht unbemerkt verloren.
+- Offen: USt ist fest auf 19 % (Kuchen sind meist 7 %), bitte mit der Steuerberatung klären, bevor Kleinunternehmer ausgeschaltet wird. Listen-Summen weiterhin netto. Nicht am iPhone geprüft.
+
 ## 21. Dezember 2026 (v25): neues Logo
 - Symbole der App (Favicon, Apple-Touch-Icon, 192 und 512) und der Kopf der Anmeldung (`kopf.svg`) zeigen das Logo von Julius. Das alte Bild mit Verlauf ist ersetzt.
 - Warum: Julius hat das Logo vorgegeben. Die Kopie in Jarvis (`Apps/Jarvis/apps/lougenuss`) wird mit `apps-holen.py` aktualisiert.
