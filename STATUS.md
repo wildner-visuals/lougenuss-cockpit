@@ -1,5 +1,10 @@
 # Status: Lougenuss-Cockpit
 
+## 22. Dezember 2026 (v28): Mehrwertsteuer einstellbar
+- Neu: Satz unter „Einstellungen“ (ohne Eingabe 19 %). Jedes neue Angebot und jede neue Rechnung speichert seinen Satz (Feld `mwst`); ältere ohne Feld bleiben bei 19 %. „In Rechnung umwandeln“ übernimmt den Satz des Angebots.
+- Warum: Julius will den Satz selbst wählen; Kuchen sind oft 7 %.
+- Offen: ein Satz je Beleg, nicht je Zeile. Der Schalter „Kleinunternehmer“ wirkt wie bisher auf alle Belege, auch alte.
+
 ## 22. Dezember 2026 (v27): tiefe Prüfung
 - Behoben: Speichern ohne Name oder Datum war möglich (Rechnung ohne Datum zeigte kaputtes Fälligkeitsdatum). Zeilen mit Preis ohne Namen wurden still verworfen. Ein Doppeltipp nach „In Rechnung umwandeln“ markierte die neue Rechnung gleich als bezahlt. Bei vollem Speicher stand trotzdem „Gespeichert“. Der Erinnerungstext nannte ohne Kleinunternehmer den Netto-Betrag. Rechnungszeilen ergaben teils 1 Cent neben der Summe.
 - Neu: Nachfrage vor dem Verwerfen ungespeicherter Eingaben, Warnung bei doppelter Rechnungsnummer, verpasste Lieferungen (14 Tage) auf „Heute“. Warum: nichts geht unbemerkt verloren.
