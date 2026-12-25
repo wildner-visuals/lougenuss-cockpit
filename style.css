@@ -370,8 +370,7 @@ button:active:not(:disabled) { scale: .97; }
 .zahlung b, .btab td:not(:first-child), .btab th:not(:first-child), .chip, .fchip { overflow-wrap: normal; }
 .zliste li { grid-template-columns: minmax(78px, auto) minmax(0, 1fr); }
 /* Rechnungsbogen auf dem Handy: Bezeichnung behält Platz, Beträge bleiben im Bild */
-.btab th:first-child { width: 36%; }
-@media screen and (max-width: 420px) { .blatt { padding: 22px 14px; } .btab { font-size: 13px; } .btab th, .btab td { padding: 8px 3px; } .btab tfoot th { font-size: 14px; } }
+@media screen and (max-width: 420px) { .btab thead th:first-child { width: 36%; } .blatt { padding: 22px 14px; } .btab { font-size: 13px; } .btab th, .btab td { padding: 8px 3px; } .btab tfoot th { font-size: 14px; } }
 
 /* × in Listen und Stunden: kleiner Knopf rechts, nicht über die ganze Zeile */
 .liste .lrow .x { width: 44px; flex: 0 0 44px; padding: 0; align-items: center; justify-content: center; }
