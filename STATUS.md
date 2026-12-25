@@ -1,3 +1,7 @@
+## 25. Dezember 2026: Verbesserungslauf (Branch claude/verbesserungen, noch nicht live)
+- Lange Namen umbrechen; Rechnungsbogen passt auf 390 px; Kreuz bei den Stunden ist klein; Support-Knopf wird nicht mitgedruckt; zurück auf „Offen“ löscht das Zahlungsdatum.
+- Warum: Fehler aus dem Test mit erfundenen Daten in Handygröße. Nicht am iPhone geprüft. Vor dem Live-Gehen `VERSION` in `sw.js` erhöhen.
+
 ## 22.12.2026 abends: Lebender Hintergrund
 - Neu: `szene.js` (gemeinsamer Baustein aus `_gemeinsam`), Motiv: Blüten und Puderzucker. Warum: Julius wollte alle Apps und Websites schöner, mit Animation im Hintergrund; jede soll ein eigenes, passendes Motiv haben.
 - 30 Bilder pro Sekunde, Pause beim Scrollen und im Hintergrund, Standbild bei „Bewegung reduzieren“. Warum: Akku und Lesbarkeit.
