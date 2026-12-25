@@ -376,3 +376,6 @@ button:active:not(:disabled) { scale: .97; }
 /* × in Listen und Stunden: kleiner Knopf rechts, nicht über die ganze Zeile */
 .liste .lrow .x { width: 44px; flex: 0 0 44px; padding: 0; align-items: center; justify-content: center; }
 .zeile-l > span.std { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex: none; }
+
+/* Der Support-Knopf gehört nicht auf den Ausdruck */
+@media print { .hh-btn, .hh-back { display: none !important; } }
