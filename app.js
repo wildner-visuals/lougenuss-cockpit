@@ -719,6 +719,8 @@ async function formSenden(f) {
     if (werte.nr && S.dokumente.some(d => d.id !== id && d.nr === werte.nr) && !confirm(`Die Nummer ${werte.nr} gibt es schon. Trotzdem speichern?`)) return;
     if (!werte.nr) werte.nr = naechsteNr(werte.art);
     if (werte.status === 'bezahlt' && !werte.bezahltAm) werte.bezahltAm = heute();
+    // Von „Bezahlt“ zurück auf „Offen“: altes Zahlungsdatum entfernen, sonst steht es weiter in der CSV-Datei
+    if (werte.status === 'offen' && id && D(id) && D(id).status === 'bezahlt') werte.bezahltAm = '';
     if (werte.art === 'angebot') delete werte.zahlungsziel;
   }
   if (kind === 'anfragen' && !id && !werte.status) werte.status = 'neu';
